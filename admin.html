@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel da Barbearia — Navalha & Estilo</title><meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html"><span class="logo-mark">✂</span><span>Navalha &amp; Estilo<small>Painel da barbearia</small></span></a>
+<nav class="links"><a href="index.html">Ver site</a></nav><a class="btn small" href="index.html#agendar">Novo agendamento</a></div></header>
+<main><section style="padding-top:130px"><div class="wrap">
+<div id="login" class="booking" style="max-width:440px;margin:auto"><h2>Acesso da equipe</h2>
+<p class="muted">Demonstração — PIN de acesso: <strong>1234</strong></p>
+<label for="pin">PIN</label><input id="pin" inputmode="numeric" type="password" placeholder="••••">
+<div class="actions"><button class="btn" id="enter">Entrar no painel</button></div></div>
+
+<div id="panel" class="hidden">
+<p class="eyebrow">Gestão</p><h2>Agenda da barbearia</h2>
+<div class="admin-grid" id="stats"></div>
+<div class="booking">
+<label for="day">Dia</label><input type="date" id="day">
+<label for="filterBarber">Barbeiro</label><select id="filterBarber"><option value="">Todos</option></select>
+<div style="overflow-x:auto;margin-top:18px"><table><thead><tr><th>Hora</th><th>Cliente</th><th>Serviço</th><th>Barbeiro</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted" id="empty"></p></div>
+
+
+<div class="booking" style="margin-top:20px"><h3>Agendamento manual (cliente no balcão / telefone)</h3>
+<label>Nome do cliente</label><input id="mName" placeholder="Ex.: João Silva">
+<label>WhatsApp</label><input id="mPhone" inputmode="tel" placeholder="(21) 99999-9999">
+<label>Serviço</label><select id="mService"></select>
+<label>Barbeiro</label><select id="mBarber"></select>
+<label>Data</label><input type="date" id="mDay"><label>Hora</label><input type="time" id="mTime" value="10:00">
+<div class="actions"><button class="btn" id="addManual">Adicionar à agenda</button></div></div>
+
+<div class="booking" style="margin-top:20px"><h3>Lista de espera</h3><div id="waitlist"><p class="muted">Ninguém na lista.</p></div></div>
+
+<div class="booking" style="margin-top:20px"><h3>Buscar cliente</h3>
+<label>Nome ou telefone</label><input id="searchClient" placeholder="Digite para buscar no histórico">
+<div id="clientResults" style="margin-top:12px"></div></div>
+<div class="booking" style="margin-top:20px"><h3>Bloquear horário</h3><p class="muted">Folga, compromisso ou manutenção — o horário some da agenda do cliente.</p>
+<label>Barbeiro</label><select id="blockBarber"><option value="todos">Todos</option></select>
+<label>Data</label><input type="date" id="blockDay"><label>Hora</label><input type="time" id="blockTime" value="15:00">
+<label>Duração (min)</label><input type="number" id="blockDur" value="60" min="15" step="15">
+<div class="actions"><button class="btn" id="addBlock">Bloquear</button></div>
+<div id="blocks" style="margin-top:14px"></div></div>
+
+<div class="booking" style="margin-top:20px"><h3>Dados</h3><p class="muted">Nesta demonstração os agendamentos ficam salvos neste navegador. Na versão para o cliente, ligamos banco de dados para sincronizar celular e computador.</p>
+<div class="actions"><button class="btn ghost" id="export">Exportar agendamentos (JSON)</button><button class="btn ghost" id="seed">Gerar agendamentos de exemplo</button><button class="btn ghost" id="exportCsv">Exportar CSV (planilha)</button><button class="btn ghost" onclick="window.print()">Imprimir agenda do dia</button></div></div>
+</div></div></section></main>
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script><script src="js/admin.js"></script></body></html>

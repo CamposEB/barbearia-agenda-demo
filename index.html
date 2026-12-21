@@ -1,0 +1,98 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navalha & Estilo — Barbearia com agenda online</title>
+<meta name="description" content="Agende seu corte ou barba online: escolha serviço, barbeiro, dia e horário. Veja preços, produtos e reserve pelo WhatsApp.">
+<meta property="og:title" content="Navalha & Estilo — Agenda online"><meta property="og:description" content="Escolha serviço, barbeiro, dia e horário em menos de 1 minuto."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0d0b"><link rel="manifest" href="manifest.json"><meta property="og:image" content="https://camposeb.github.io/barbearia-agenda-demo/assets/og-capa.jpg">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BarberShop","name":"Navalha & Estilo","description":"Barbearia com agenda online","priceRange":"R$","openingHours":["Mo-Fr 09:00-19:00","Sa 09:00-18:00"]}</script></head><body>
+<header id="header"><div class="wrap nav">
+<a class="logo" href="#"><span class="logo-mark">✂</span><span>Navalha &amp; Estilo<small>Barbearia</small></span></a>
+<nav class="links"><a href="#servicos">Serviços</a><a href="#barbeiros">Barbeiros</a><a href="#produtos">Produtos</a><a href="#clube">Clube</a><a href="#galeria">Galeria</a><a href="#local">Local</a><a href="admin.html">Painel</a></nav>
+<a class="btn" href="#agendar">Agendar horário</a></div></header>
+
+<main>
+<div class="hero"><div class="wrap hero-grid">
+<div><p class="eyebrow">Agenda online • Sem fila • Sem espera</p>
+<h1>Seu corte no <em>horário certo</em>, com o barbeiro certo.</h1>
+<p class="lead">Escolha o serviço, o barbeiro, o dia e o horário. A confirmação chega no seu WhatsApp e a cadeira fica reservada pra você.</p>
+<div class="actions"><a class="btn" href="#agendar">Agendar agora</a><a class="btn ghost" href="#servicos">Ver preços</a></div>
+<div class="stats"><div class="stat"><b>4,9</b><span>avaliação média</span></div><div class="stat"><b>3</b><span>barbeiros</span></div><div class="stat"><b>Seg–Sáb</b><span>9h às 20h</span></div></div></div>
+<div class="hero-card"><div class="stripes"></div><h3>Horários de hoje</h3><p class="muted" id="todayLine">Carregando disponibilidade…</p><div id="todaySlots" class="slots"></div>
+<p class="muted" style="margin-top:14px">Horário riscado já foi reservado. Toque em um horário livre para começar.</p></div>
+</div></div>
+
+<section id="servicos"><div class="wrap"><div class="section-head"><p class="eyebrow">Serviços e valores</p><h2>Cortes, barba e combos</h2><p>Preço fechado, sem surpresa. Toque em um serviço para agendar direto.</p></div>
+<div class="grid" id="services"></div></div></section>
+
+<section id="barbeiros" style="background:#12100d"><div class="wrap"><div class="section-head"><p class="eyebrow">Equipe</p><h2>Escolha seu barbeiro</h2><p>Cada barbeiro tem dias e horários próprios — a agenda mostra só o que está livre de verdade.</p></div>
+<div class="grid" id="barbers"></div></div></section>
+
+<section id="agendar"><div class="wrap"><div class="section-head"><p class="eyebrow">Agendamento</p><h2>Reserve em menos de 1 minuto</h2></div>
+<div class="booking">
+<div class="steps"><div class="step on" data-step="1"><b>1</b> Serviço</div><div class="step" data-step="2"><b>2</b> Barbeiro</div><div class="step" data-step="3"><b>3</b> Dia e hora</div><div class="step" data-step="4"><b>4</b> Seus dados</div></div>
+
+<div class="panel" data-panel="1"><h3>Qual serviço?</h3><div class="pick-grid" id="pickService"></div></div>
+<div class="panel hidden" data-panel="2"><h3>Com quem?</h3><div class="pick-grid" id="pickBarber"></div></div>
+<div class="panel hidden" data-panel="3"><h3>Qual dia?</h3><div class="days" id="pickDay"></div><h3 style="margin-top:20px">Horários livres</h3><div class="slots" id="pickSlot"></div><p class="muted" id="slotHint"></p></div>
+<div class="panel hidden" data-panel="4"><h3>Quase lá</h3>
+<label for="cname">Seu nome</label><input id="cname" autocomplete="name" placeholder="Ex.: João Silva">
+<label for="cphone">WhatsApp</label><input id="cphone" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999">
+<label for="cnote">Observação (opcional)</label><input id="cnote" placeholder="Ex.: degradê baixo, sem tirar muito em cima">
+<div class="summary" id="summary"></div></div>
+<div class="panel hidden" data-panel="5"><h3>✓ Horário reservado!</h3><div class="summary" id="doneSummary"></div>
+<p class="muted">Guarde o código de reserva. Para remarcar ou cancelar, chame no WhatsApp informando o código.</p>
+<div class="actions"><a class="btn" id="waConfirm" target="_blank" rel="noopener">Confirmar no WhatsApp</a><button class="btn ghost" id="again">Fazer outro agendamento</button></div></div>
+
+<div class="actions" id="bookActions"><button class="btn ghost hidden" id="back">Voltar</button><button class="btn" id="next">Continuar</button></div>
+</div></div></section>
+
+<section id="produtos" style="background:#12100d"><div class="wrap"><div class="section-head"><p class="eyebrow">Loja da barbearia</p><h2>Produtos pra levar pra casa</h2><p>Reserve e retire na barbearia, ou peça junto do seu horário.</p></div>
+<div class="grid" id="products"></div>
+<div class="summary" id="cartSummary">Nenhum produto selecionado.</div>
+<a class="btn" id="cartWa" target="_blank" rel="noopener">Reservar produtos no WhatsApp</a>
+</div></section>
+
+
+<section id="clube"><div class="wrap"><div class="section-head"><p class="eyebrow">Clube mensal</p><h2>Assine e corte sem pensar em preço</h2><p>Planos mensais sem fidelidade. Assinatura e cancelamento pelo WhatsApp.</p></div>
+<div class="grid" id="plans"></div></div></section>
+
+<section id="galeria" style="background:#12100d"><div class="wrap"><div class="section-head"><p class="eyebrow">Galeria</p><h2>Trabalhos da casa</h2><p id="instaLine">Siga a gente no Instagram pra ver os cortes da semana.</p></div>
+<div class="grid gallery" id="gallery"></div></div></section>
+
+<section id="depoimentos"><div class="wrap"><div class="section-head"><p class="eyebrow">Quem já veio</p><h2>Clientes que voltam</h2></div>
+<div class="grid" id="reviews"></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Vale-presente</h3><p class="muted">Presenteie um corte, uma barba ou o combo. A gente gera o vale e você envia pelo WhatsApp.</p><div class="actions"><a class="btn small" id="giftWa" target="_blank" rel="noopener">Pedir vale-presente</a></div></div>
+<div class="card"><h3>Fidelidade</h3><p class="muted">A cada 5 atendimentos, o 6º pezinho/acabamento sai por conta da casa. Peça seu cartão na recepção.</p></div>
+<div class="card"><h3>Formas de pagamento</h3><p class="muted" id="payments"></p><p class="muted">Pague só depois do atendimento.</p></div>
+</div></div></section>
+
+<section id="minha-reserva" style="background:#12100d"><div class="wrap"><div class="section-head"><p class="eyebrow">Já agendou?</p><h2>Minha reserva</h2><p>Consulte ou cancele com o código que você recebeu ao agendar.</p></div>
+<div class="booking"><label for="lookupCode">Código da reserva</label><input id="lookupCode" placeholder="Ex.: NE-ABC12">
+<label for="lookupPhone">WhatsApp usado no agendamento</label><input id="lookupPhone" inputmode="tel" placeholder="(21) 99999-9999">
+<div class="actions"><button class="btn" id="lookupBtn">Consultar</button></div><div id="lookupResult"></div></div></div></section>
+
+<section id="espera"><div class="wrap"><div class="section-head"><p class="eyebrow">Dia lotado?</p><h2>Lista de espera</h2><p>Deixe seu contato: se abrir um encaixe, a gente chama no WhatsApp.</p></div>
+<div class="booking"><label for="waitName">Seu nome</label><input id="waitName" placeholder="Ex.: João Silva">
+<label for="waitPhone">WhatsApp</label><input id="waitPhone" inputmode="tel" placeholder="(21) 99999-9999">
+<label for="waitNote">Qual serviço e dia você prefere?</label><input id="waitNote" placeholder="Ex.: degradê, sábado de manhã">
+<div class="actions"><button class="btn" id="waitBtn">Entrar na lista de espera</button></div></div></div></section>
+
+<section id="faq" style="background:#12100d"><div class="wrap"><div class="section-head"><p class="eyebrow">Dúvidas</p><h2>Perguntas frequentes</h2></div>
+<div id="faqs"></div></div></section>
+
+<section id="local"><div class="wrap"><div class="section-head"><p class="eyebrow">Onde estamos</p><h2>Passa aqui</h2></div>
+<div class="grid">
+<div class="card"><h3>Endereço</h3><p class="muted" id="address"></p><a class="btn small ghost" id="mapsLink" target="_blank" rel="noopener">Como chegar</a></div>
+<div class="card"><h3>Funcionamento</h3><p class="muted" id="hours"></p></div>
+<div class="card"><h3>Contato</h3><p class="muted" id="phoneLine"></p><a class="btn small" id="waLink" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap foot">
+<div><strong>Navalha &amp; Estilo</strong><p>Barbearia com agenda online, equipe completa e loja de produtos.</p></div>
+<div><strong>Acesso rápido</strong><p><a href="#agendar">Agendar</a> • <a href="#servicos">Serviços</a> • <a href="#produtos">Produtos</a><a href="#clube">Clube</a><a href="#galeria">Galeria</a> • <a href="admin.html">Painel da barbearia</a></p></div>
+<div><strong>Desenvolvido por Campos</strong><p><a href="https://portfolio.rafaelcamposcontato7.workers.dev/" target="_blank" rel="noopener">Campos Dev — sites para empresas locais</a></p></div>
+</div></footer>
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener">WhatsApp</a>
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script></body></html>
